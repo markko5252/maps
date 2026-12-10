@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>✌ The Hippy Dippy Trail — London to Bangkok</title>
+<title>Hippy Dippy Trail</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
     --bg:#0e1116;--panel:#151a22;--panel2:#1b212b;--line:#2a3240;
-    --text:#e6e9ef;--muted:#8b95a7;--accent:#f6a623;
+    --text:#e6e9ef;--muted:#8b95a7;--accent:#3b82f6;
   }
   html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
   #wrap{display:flex;height:100vh;overflow:hidden}
@@ -53,13 +53,13 @@
 <div id="wrap">
 <div id="sidebar">
   <div id="sidebar-head">
-    <h1>&#9996; The Hippy Dippy Trail</h1>
-    <p>London to Bangkok &mdash; Following the Historic Hippie Trail</p>
+    <h1>&#9992; Hippy Dippy Trail</h1>
+    <p>London ✈ Bangkok · FlightsWithJoel</p>
   </div>
   <div id="stats">
-    <div class="stat"><strong id="st-flights">0</strong><span>Legs</span></div>
+    <div class="stat"><strong id="st-flights">0</strong><span>Flights</span></div>
     <div class="stat"><strong id="st-nm">0</strong><span>Total NM</span></div>
-    <div class="stat"><strong id="st-avg">0</strong><span>Avg Leg</span></div>
+    <div class="stat"><strong id="st-avg">0</strong><span>Avg NM</span></div>
   </div>
   <div id="search"><input id="q" placeholder="Search ICAO or name…" autocomplete="off"></div>
   <div id="list"></div>
@@ -67,8 +67,8 @@
 <div id="map"></div>
 </div>
 <script>
-const PLANS = [{"departure": "EGLC", "destination": "EBBR", "waypoints": [{"icao": "WP1", "lat": 51.51401111111111, "lon": 0.7198916666666667}, {"icao": "WP2", "lat": 51.426808333333334, "lon": 1.0282666666666667}, {"icao": "EGDH", "lat": 51.176125, "lon": 1.278014}, {"icao": "WP3", "lat": 51.13010833333333, "lon": 1.321563888888889}, {"icao": "LFAC", "lat": 50.96083333333333, "lon": 1.9513888888888888}, {"icao": "EBMO", "lat": 50.852780555555555, "lon": 3.147222222222222}], "distance_nm": 105.2, "leg": 1, "date": "2026-10-10"}, {"departure": "EBBR", "destination": "LFPB", "waypoints": [{"icao": "EBMO", "lat": 50.852780555555555, "lon": 3.147222222222222}, {"icao": "EBA4V", "lat": 50.84178888888889, "lon": 4.382036111111111}, {"icao": "WP1", "lat": 50.85127777777778, "lon": 4.3531249999999995}, {"icao": "EBBA", "lat": 50.46953333333334, "lon": 3.838763888888889}, {"icao": "LFFJ5", "lat": 50.12415277777778, "lon": 3.425247222222222}, {"icao": "LFE6V", "lat": 49.85715555555556, "lon": 3.263713888888889}, {"icao": "WP2", "lat": 49.35466388888889, "lon": 2.991225}, {"icao": "LFQEM", "lat": 49.385799999999996, "lon": 2.788394444444444}, {"icao": "LFZFO", "lat": 49.135425, "lon": 2.5973222222222225}], "distance_nm": 178.4, "leg": 2, "date": "2026-10-12"}, {"departure": "LFPB", "destination": "LFQE", "waypoints": [{"icao": "LFZFO", "lat": 49.135425, "lon": 2.5973222222222225}, {"icao": "WP1", "lat": 48.85693333333334, "lon": 2.2939138888888886}, {"icao": "WP2", "lat": 48.86037777777778, "lon": 2.338}, {"icao": "WP3", "lat": 48.85273055555556, "lon": 2.3517638888888888}, {"icao": "LF3UX", "lat": 48.966055555555556, "lon": 2.8878}, {"icao": "WP4", "lat": 49.26133333333333, "lon": 4.028838888888889}, {"icao": "LFQMY", "lat": 49.225791666666666, "lon": 4.018513888888889}, {"icao": "LFQA", "lat": 49.20861111111111, "lon": 4.156666666666667}, {"icao": "LFSKQ", "lat": 49.20407222222222, "lon": 4.412255555555556}, {"icao": "WP5", "lat": 49.21186388888889, "lon": 5.424391666666667}], "distance_nm": 150.9, "leg": 3, "date": "2026-10-19"}, {"departure": "LFQE", "destination": "LKCV", "waypoints": [{"icao": "WP5", "lat": 49.21186388888889, "lon": 5.424391666666667}, {"icao": "WP1", "lat": 48.792163888888886, "lon": 9.23231388888889}, {"icao": "EDDS", "lat": 48.689877777777774, "lon": 9.221963888888888}, {"icao": "EDDM", "lat": 48.35378333333333, "lon": 11.78608611111111}, {"icao": "LKBL", "lat": 49.431042, "lon": 13.7968}, {"icao": "WP2", "lat": 49.78173888888889, "lon": 14.671930555555555}], "distance_nm": 404.6, "leg": 4, "date": "2026-10-21"}, {"departure": "LKCV", "destination": "EPWA", "waypoints": [{"icao": "WP2", "lat": 49.78173888888889, "lon": 14.671930555555555}, {"icao": "LKSE", "lat": 50.06802777777778, "lon": 15.812005555555556}, {"icao": "WP1", "lat": 50.08153611111111, "lon": 15.810930555555556}, {"icao": "EPWO", "lat": 50.783344444444445, "lon": 17.16142222222222}, {"icao": "EPLL", "lat": 51.721941666666666, "lon": 19.398055555555555}], "distance_nm": 216.0, "leg": 5, "date": "2026-11-09"}, {"departure": "EPBC", "destination": "EPKA", "waypoints": [{"icao": "EPLL", "lat": 51.721941666666666, "lon": 19.398055555555555}, {"icao": "WP1", "lat": 52.30560555555555, "lon": 20.95458888888889}, {"icao": "WP2", "lat": 52.23929166666667, "lon": 21.04674166666667}, {"icao": "WP3", "lat": 52.211241666666666, "lon": 21.056897222222222}, {"icao": "EP89J", "lat": 52.22489166666667, "lon": 20.99761666666667}, {"icao": "WP4", "lat": 52.16529722222222, "lon": 21.09046111111111}, {"icao": "WP5", "lat": 51.998222222222225, "lon": 21.22546111111111}, {"icao": "WP6", "lat": 51.82808333333334, "lon": 21.359386111111114}, {"icao": "EP5H4", "lat": 50.952488888888894, "lon": 21.36145}, {"icao": "WP7", "lat": 50.71353055555556, "lon": 21.306780555555555}, {"icao": "WP8", "lat": 50.796588888888884, "lon": 20.459216666666666}], "distance_nm": 203.8, "leg": 6, "date": "2026-11-09"}, {"departure": "EPKA", "destination": "EPKN", "waypoints": [{"icao": "WP8", "lat": 50.796588888888884, "lon": 20.459216666666666}, {"icao": "WP1", "lat": 50.29241944444444, "lon": 18.99188888888889}, {"icao": "EPKM", "lat": 50.2383, "lon": 19.033983333333335}, {"icao": "WP2", "lat": 50.032069444444446, "lon": 19.188708333333334}, {"icao": "EPKN", "lat": 50.471667, "lon": 18.083333}], "distance_nm": 131.0, "leg": 7, "date": "2026-11-14"}, {"departure": "EPKN", "destination": "LKBD", "waypoints": [{"icao": "EPKN", "lat": 50.471667, "lon": 18.083333}, {"icao": "LKC8E", "lat": 50.258136111111114, "lon": 17.390505555555556}, {"icao": "LKLM", "lat": 49.87416388888889, "lon": 16.336480555555553}, {"icao": "WP1", "lat": 49.87375277777778, "lon": 16.312758333333335}, {"icao": "WP2", "lat": 49.70992777777778, "lon": 16.890127777777778}, {"icao": "WP3", "lat": 49.58119444444445, "lon": 15.940216666666666}, {"icao": "LKBLO", "lat": 49.39854166666667, "lon": 15.567927777777777}, {"icao": "LKBD", "lat": 49.340112, "lon": 15.669723}], "distance_nm": 162.8, "leg": 8, "date": "2026-11-17"}, {"departure": "LKBD", "destination": "LIRF", "waypoints": [{"icao": "LKBD", "lat": 49.340112, "lon": 15.669723}, {"icao": "WP1", "lat": 46.36955277777778, "lon": 14.097261111111111}, {"icao": "WP2", "lat": 45.70223333333334, "lon": 13.721075}, {"icao": "WP3", "lat": 45.590294444444446, "lon": 13.86296111111111}, {"icao": "LIRZ", "lat": 43.09722222222222, "lon": 12.510277777777778}, {"icao": "LIRF", "lat": 41.800278, "lon": 12.238889}], "distance_nm": 480.6, "leg": 9, "date": "2026-11-19"}, {"departure": "LIRF", "destination": "LIPU", "waypoints": [{"icao": "LIRF", "lat": 41.800278, "lon": 12.238889}, {"icao": "WP1", "lat": 41.902966666666664, "lon": 12.453358333333332}, {"icao": "WP2", "lat": 41.898605555555555, "lon": 12.477197222222223}, {"icao": "WP3", "lat": 41.934013888888884, "lon": 12.45451111111111}, {"icao": "LIRU", "lat": 41.95194722222222, "lon": 12.500833333333333}, {"icao": "LIQS", "lat": 43.25861111111111, "lon": 11.255}, {"icao": "WP4", "lat": 43.31711944444445, "lon": 11.330449999999999}, {"icao": "WP5", "lat": 43.77321944444444, "lon": 11.256325}, {"icao": "LIRQ", "lat": 43.808613888888885, "lon": 11.202777777777778}, {"icao": "LIPU", "lat": 45.395833, "lon": 11.847222}], "distance_nm": 247.8, "leg": 10, "date": "2026-11-21"}, {"departure": "LIPU", "destination": "LJRI", "waypoints": [{"icao": "LIPU", "lat": 45.395833, "lon": 11.847222}, {"icao": "LIK36", "lat": 45.40889444444444, "lon": 11.994613888888889}, {"icao": "WP1", "lat": 45.45637777777778, "lon": 12.294794444444443}, {"icao": "LI0N6", "lat": 45.44050277777777, "lon": 12.344572222222222}, {"icao": "LIPV", "lat": 45.428888888888885, "lon": 12.387777777777778}, {"icao": "LIRW9", "lat": 45.49996111111111, "lon": 12.423469444444445}, {"icao": "LJQUR", "lat": 45.509236111111115, "lon": 12.658886111111112}, {"icao": "LIBZR", "lat": 45.68884166666666, "lon": 13.13}, {"icao": "LIPQ", "lat": 45.8275, "lon": 13.472222222222223}, {"icao": "WP2", "lat": 45.70207222222223, "lon": 13.721880555555556}, {"icao": "WP3", "lat": 45.68302222222222, "lon": 14.47251111111111}, {"icao": "LJRI", "lat": 45.743935, "lon": 14.713}], "distance_nm": 132.2, "leg": 11, "date": "2026-11-24"}, {"departure": "LJRI", "destination": "LDZD", "waypoints": [{"icao": "LJRI", "lat": 45.743935, "lon": 14.713}, {"icao": "WP1", "lat": 45.510869444444445, "lon": 14.917838888888888}, {"icao": "WP2", "lat": 45.33484722222222, "lon": 14.457302777777777}, {"icao": "WP3", "lat": 45.33248888888889, "lon": 14.455352777777778}, {"icao": "LDRI", "lat": 45.21688888888889, "lon": 14.570266666666667}, {"icao": "WP4", "lat": 44.98807777777778, "lon": 14.905427777777778}, {"icao": "WP5", "lat": 44.24243055555556, "lon": 15.173147222222221}, {"icao": "LDZD", "lat": 44.108269, "lon": 15.346719}], "distance_nm": 124.1, "leg": 12, "date": "2026-11-28"}, {"departure": "LDZD", "destination": "LQMO", "waypoints": [{"icao": "LDZD", "lat": 44.108269, "lon": 15.346719}, {"icao": "LDRHP", "lat": 43.927505555555555, "lon": 15.478555555555555}, {"icao": "WP1", "lat": 43.722461111111116, "lon": 15.853902777777778}, {"icao": "LDIXU", "lat": 43.710883333333335, "lon": 15.905330555555556}, {"icao": "WP2", "lat": 43.51477777777778, "lon": 16.246758333333336}, {"icao": "LDSP", "lat": 43.53894444444444, "lon": 16.29796388888889}, {"icao": "LDWJ8", "lat": 43.502786111111114, "lon": 16.462983333333334}, {"icao": "LDROB", "lat": 43.50093888888889, "lon": 16.61797222222222}, {"icao": "WP3", "lat": 43.33500555555556, "lon": 17.816827777777778}, {"icao": "WP4", "lat": 43.256766666666664, "lon": 17.90433611111111}, {"icao": "LQMO", "lat": 43.2829, "lon": 17.8459}], "distance_nm": 133.1, "leg": 13, "date": "2026-11-30"}, {"departure": "LQMO", "destination": "LBPD", "waypoints": [{"icao": "LQMO", "lat": 43.2829, "lon": 17.8459}, {"icao": "WP1", "lat": 43.082950000000004, "lon": 17.951874999999998}, {"icao": "LYBR", "lat": 42.839080555555554, "lon": 19.862136111111113}, {"icao": "BKPR", "lat": 42.57277777777778, "lon": 21.035833333333336}, {"icao": "LBBB", "lat": 42.276375, "lon": 22.99077777777778}, {"icao": "LBPD", "lat": 42.0678, "lon": 24.8508}], "distance_nm": 324.4, "leg": 14, "date": "2026-12-05"}, {"departure": "LTBU", "destination": "LTFJ", "waypoints": [{"icao": "LBPD", "lat": 42.0678, "lon": 24.8508}, {"icao": "LTBU", "lat": 41.1332, "lon": 27.9189}, {"icao": "LT3QA", "lat": 41.13067222222222, "lon": 28.28003611111111}, {"icao": "LTFM", "lat": 41.27264722222222, "lon": 28.73309722222222}, {"icao": "LTNXK", "lat": 41.208197222222225, "lon": 29.096352777777778}, {"icao": "WP1", "lat": 41.129105555555554, "lon": 29.0612}, {"icao": "LTPXO", "lat": 41.05690833333333, "lon": 29.031830555555555}, {"icao": "LT0P8", "lat": 41.06973333333334, "lon": 28.983052777777775}, {"icao": "LTBA", "lat": 40.976111111111116, "lon": 28.81416666666667}, {"icao": "LTOA1", "lat": 40.99875277777778, "lon": 28.952908333333333}, {"icao": "WP2", "lat": 41.009594444444446, "lon": 28.98084722222222}, {"icao": "LT04H", "lat": 40.92278611111111, "lon": 29.190355555555556}, {"icao": "LTFJ", "lat": 40.8986, "lon": 29.3092}], "distance_nm": 249.7, "leg": 15, "date": "2026-12-07"}];
-const COLORS = ["#ff4d4d", "#ff9f0a", "#ffd60a", "#30d158", "#64d2ff", "#0a84ff", "#bf5af2", "#ff375f", "#00e5ff", "#aeff00"];
+const PLANS = [{"departure": "EGLC", "destination": "EBBR", "waypoints": [{"icao": "WP1", "lat": 51.51401111111111, "lon": 0.7198916666666667}, {"icao": "WP2", "lat": 51.426808333333334, "lon": 1.0282666666666667}, {"icao": "EGDH", "lat": 51.176125, "lon": 1.278014}, {"icao": "WP3", "lat": 51.13010833333333, "lon": 1.321563888888889}, {"icao": "LFAC", "lat": 50.96083333333333, "lon": 1.9513888888888888}, {"icao": "EBMO", "lat": 50.852780555555555, "lon": 3.147222222222222}], "distance_nm": 105.2, "leg": 1, "date": "2026-10-10", "own_nm": 105.2, "n_wpts": 6}, {"departure": "EBBR", "destination": "LFPB", "waypoints": [{"icao": "EBMO", "lat": 50.852780555555555, "lon": 3.147222222222222}, {"icao": "EBA4V", "lat": 50.84178888888889, "lon": 4.382036111111111}, {"icao": "WP1", "lat": 50.85127777777778, "lon": 4.3531249999999995}, {"icao": "EBBA", "lat": 50.46953333333334, "lon": 3.838763888888889}, {"icao": "LFFJ5", "lat": 50.12415277777778, "lon": 3.425247222222222}, {"icao": "LFE6V", "lat": 49.85715555555556, "lon": 3.263713888888889}, {"icao": "WP2", "lat": 49.35466388888889, "lon": 2.991225}, {"icao": "LFQEM", "lat": 49.385799999999996, "lon": 2.788394444444444}, {"icao": "LFZFO", "lat": 49.135425, "lon": 2.5973222222222225}], "distance_nm": 131.6, "leg": 2, "date": "2026-10-12", "own_nm": 131.6, "n_wpts": 8}, {"departure": "LFPB", "destination": "LFQE", "waypoints": [{"icao": "LFZFO", "lat": 49.135425, "lon": 2.5973222222222225}, {"icao": "WP1", "lat": 48.85693333333334, "lon": 2.2939138888888886}, {"icao": "WP2", "lat": 48.86037777777778, "lon": 2.338}, {"icao": "WP3", "lat": 48.85273055555556, "lon": 2.3517638888888888}, {"icao": "LF3UX", "lat": 48.966055555555556, "lon": 2.8878}, {"icao": "WP4", "lat": 49.26133333333333, "lon": 4.028838888888889}, {"icao": "LFQMY", "lat": 49.225791666666666, "lon": 4.018513888888889}, {"icao": "LFQA", "lat": 49.20861111111111, "lon": 4.156666666666667}, {"icao": "LFSKQ", "lat": 49.20407222222222, "lon": 4.412255555555556}, {"icao": "WP5", "lat": 49.21186388888889, "lon": 5.424391666666667}], "distance_nm": 130.3, "leg": 3, "date": "2026-10-19", "own_nm": 130.3, "n_wpts": 9}, {"departure": "LFQE", "destination": "LKCV", "waypoints": [{"icao": "WP5", "lat": 49.21186388888889, "lon": 5.424391666666667}, {"icao": "WP1", "lat": 48.792163888888886, "lon": 9.23231388888889}, {"icao": "EDDS", "lat": 48.689877777777774, "lon": 9.221963888888888}, {"icao": "EDDM", "lat": 48.35378333333333, "lon": 11.78608611111111}, {"icao": "LKBL", "lat": 49.431042, "lon": 13.7968}, {"icao": "WP2", "lat": 49.78173888888889, "lon": 14.671930555555555}], "distance_nm": 252.5, "leg": 4, "date": "2026-10-21", "own_nm": 252.5, "n_wpts": 5}, {"departure": "LKCV", "destination": "EPWA", "waypoints": [{"icao": "WP2", "lat": 49.78173888888889, "lon": 14.671930555555555}, {"icao": "LKSE", "lat": 50.06802777777778, "lon": 15.812005555555556}, {"icao": "WP1", "lat": 50.08153611111111, "lon": 15.810930555555556}, {"icao": "EPWO", "lat": 50.783344444444445, "lon": 17.16142222222222}, {"icao": "EPLL", "lat": 51.721941666666666, "lon": 19.398055555555555}], "distance_nm": 168.7, "leg": 5, "date": "2026-11-09", "own_nm": 168.7, "n_wpts": 4}, {"departure": "EPBC", "destination": "EPKA", "waypoints": [{"icao": "EPLL", "lat": 51.721941666666666, "lon": 19.398055555555555}, {"icao": "WP1", "lat": 52.30560555555555, "lon": 20.95458888888889}, {"icao": "WP2", "lat": 52.23929166666667, "lon": 21.04674166666667}, {"icao": "WP3", "lat": 52.211241666666666, "lon": 21.056897222222222}, {"icao": "EP89J", "lat": 52.22489166666667, "lon": 20.99761666666667}, {"icao": "WP4", "lat": 52.16529722222222, "lon": 21.09046111111111}, {"icao": "WP5", "lat": 51.998222222222225, "lon": 21.22546111111111}, {"icao": "WP6", "lat": 51.82808333333334, "lon": 21.359386111111114}, {"icao": "EP5H4", "lat": 50.952488888888894, "lon": 21.36145}, {"icao": "WP7", "lat": 50.71353055555556, "lon": 21.306780555555555}, {"icao": "WP8", "lat": 50.796588888888884, "lon": 20.459216666666666}], "distance_nm": 136.4, "leg": 6, "date": "2026-11-09", "own_nm": 136.4, "n_wpts": 10}, {"departure": "EPKA", "destination": "EPKN", "waypoints": [{"icao": "WP8", "lat": 50.796588888888884, "lon": 20.459216666666666}, {"icao": "WP1", "lat": 50.29241944444444, "lon": 18.99188888888889}, {"icao": "EPKM", "lat": 50.2383, "lon": 19.033983333333335}, {"icao": "WP2", "lat": 50.032069444444446, "lon": 19.188708333333334}, {"icao": "EPKN", "lat": 50.471667, "lon": 18.083333}], "distance_nm": 67.3, "leg": 7, "date": "2026-11-14", "own_nm": 67.3, "n_wpts": 4}, {"departure": "EPKN", "destination": "LKBD", "waypoints": [{"icao": "EPKN", "lat": 50.471667, "lon": 18.083333}, {"icao": "LKC8E", "lat": 50.258136111111114, "lon": 17.390505555555556}, {"icao": "LKLM", "lat": 49.87416388888889, "lon": 16.336480555555553}, {"icao": "WP1", "lat": 49.87375277777778, "lon": 16.312758333333335}, {"icao": "WP2", "lat": 49.70992777777778, "lon": 16.890127777777778}, {"icao": "WP3", "lat": 49.58119444444445, "lon": 15.940216666666666}, {"icao": "LKBLO", "lat": 49.39854166666667, "lon": 15.567927777777777}, {"icao": "LKBD", "lat": 49.340112, "lon": 15.669723}], "distance_nm": 162.8, "leg": 8, "date": "2026-11-17", "own_nm": 162.8, "n_wpts": 8}, {"departure": "LKBD", "destination": "LIRF", "waypoints": [{"icao": "LKBD", "lat": 49.340112, "lon": 15.669723}, {"icao": "WP1", "lat": 46.36955277777778, "lon": 14.097261111111111}, {"icao": "WP2", "lat": 45.70223333333334, "lon": 13.721075}, {"icao": "WP3", "lat": 45.590294444444446, "lon": 13.86296111111111}, {"icao": "LIRZ", "lat": 43.09722222222222, "lon": 12.510277777777778}, {"icao": "LIRF", "lat": 41.800278, "lon": 12.238889}], "distance_nm": 480.6, "leg": 9, "date": "2026-11-19", "own_nm": 480.6, "n_wpts": 6}, {"departure": "LIRF", "destination": "LIPU", "waypoints": [{"icao": "LIRF", "lat": 41.800278, "lon": 12.238889}, {"icao": "WP1", "lat": 41.902966666666664, "lon": 12.453358333333332}, {"icao": "WP2", "lat": 41.898605555555555, "lon": 12.477197222222223}, {"icao": "WP3", "lat": 41.934013888888884, "lon": 12.45451111111111}, {"icao": "LIRU", "lat": 41.95194722222222, "lon": 12.500833333333333}, {"icao": "LIQS", "lat": 43.25861111111111, "lon": 11.255}, {"icao": "WP4", "lat": 43.31711944444445, "lon": 11.330449999999999}, {"icao": "WP5", "lat": 43.77321944444444, "lon": 11.256325}, {"icao": "LIRQ", "lat": 43.808613888888885, "lon": 11.202777777777778}, {"icao": "LIPU", "lat": 45.395833, "lon": 11.847222}], "distance_nm": 247.8, "leg": 10, "date": "2026-11-21", "own_nm": 247.8, "n_wpts": 10}, {"departure": "LIPU", "destination": "LJRI", "waypoints": [{"icao": "LIPU", "lat": 45.395833, "lon": 11.847222}, {"icao": "LIK36", "lat": 45.40889444444444, "lon": 11.994613888888889}, {"icao": "WP1", "lat": 45.45637777777778, "lon": 12.294794444444443}, {"icao": "LI0N6", "lat": 45.44050277777777, "lon": 12.344572222222222}, {"icao": "LIPV", "lat": 45.428888888888885, "lon": 12.387777777777778}, {"icao": "LIRW9", "lat": 45.49996111111111, "lon": 12.423469444444445}, {"icao": "LJQUR", "lat": 45.509236111111115, "lon": 12.658886111111112}, {"icao": "LIBZR", "lat": 45.68884166666666, "lon": 13.13}, {"icao": "LIPQ", "lat": 45.8275, "lon": 13.472222222222223}, {"icao": "WP2", "lat": 45.70207222222223, "lon": 13.721880555555556}, {"icao": "WP3", "lat": 45.68302222222222, "lon": 14.47251111111111}, {"icao": "LJRI", "lat": 45.743935, "lon": 14.713}], "distance_nm": 132.2, "leg": 11, "date": "2026-11-24", "own_nm": 132.2, "n_wpts": 12}, {"departure": "LJRI", "destination": "LDZD", "waypoints": [{"icao": "LJRI", "lat": 45.743935, "lon": 14.713}, {"icao": "WP1", "lat": 45.510869444444445, "lon": 14.917838888888888}, {"icao": "WP2", "lat": 45.33484722222222, "lon": 14.457302777777777}, {"icao": "WP3", "lat": 45.33248888888889, "lon": 14.455352777777778}, {"icao": "LDRI", "lat": 45.21688888888889, "lon": 14.570266666666667}, {"icao": "WP4", "lat": 44.98807777777778, "lon": 14.905427777777778}, {"icao": "WP5", "lat": 44.24243055555556, "lon": 15.173147222222221}, {"icao": "LDZD", "lat": 44.108269, "lon": 15.346719}], "distance_nm": 124.1, "leg": 12, "date": "2026-11-28", "own_nm": 124.1, "n_wpts": 8}, {"departure": "LDZD", "destination": "LQMO", "waypoints": [{"icao": "LDZD", "lat": 44.108269, "lon": 15.346719}, {"icao": "LDRHP", "lat": 43.927505555555555, "lon": 15.478555555555555}, {"icao": "WP1", "lat": 43.722461111111116, "lon": 15.853902777777778}, {"icao": "LDIXU", "lat": 43.710883333333335, "lon": 15.905330555555556}, {"icao": "WP2", "lat": 43.51477777777778, "lon": 16.246758333333336}, {"icao": "LDSP", "lat": 43.53894444444444, "lon": 16.29796388888889}, {"icao": "LDWJ8", "lat": 43.502786111111114, "lon": 16.462983333333334}, {"icao": "LDROB", "lat": 43.50093888888889, "lon": 16.61797222222222}, {"icao": "WP3", "lat": 43.33500555555556, "lon": 17.816827777777778}, {"icao": "WP4", "lat": 43.256766666666664, "lon": 17.90433611111111}, {"icao": "LQMO", "lat": 43.2829, "lon": 17.8459}], "distance_nm": 133.1, "leg": 13, "date": "2026-11-30", "own_nm": 133.1, "n_wpts": 11}, {"departure": "LQMO", "destination": "LBPD", "waypoints": [{"icao": "LQMO", "lat": 43.2829, "lon": 17.8459}, {"icao": "WP1", "lat": 43.082950000000004, "lon": 17.951874999999998}, {"icao": "LYBR", "lat": 42.839080555555554, "lon": 19.862136111111113}, {"icao": "BKPR", "lat": 42.57277777777778, "lon": 21.035833333333336}, {"icao": "LBBB", "lat": 42.276375, "lon": 22.99077777777778}, {"icao": "LBPD", "lat": 42.0678, "lon": 24.8508}], "distance_nm": 324.4, "leg": 14, "date": "2026-12-05", "own_nm": 324.4, "n_wpts": 6}, {"departure": "LTBU", "destination": "LTFJ", "waypoints": [{"icao": "LBPD", "lat": 42.0678, "lon": 24.8508}, {"icao": "LTBU", "lat": 41.1332, "lon": 27.9189}, {"icao": "LT3QA", "lat": 41.13067222222222, "lon": 28.28003611111111}, {"icao": "LTFM", "lat": 41.27264722222222, "lon": 28.73309722222222}, {"icao": "LTNXK", "lat": 41.208197222222225, "lon": 29.096352777777778}, {"icao": "WP1", "lat": 41.129105555555554, "lon": 29.0612}, {"icao": "LTPXO", "lat": 41.05690833333333, "lon": 29.031830555555555}, {"icao": "LT0P8", "lat": 41.06973333333334, "lon": 28.983052777777775}, {"icao": "LTBA", "lat": 40.976111111111116, "lon": 28.81416666666667}, {"icao": "LTOA1", "lat": 40.99875277777778, "lon": 28.952908333333333}, {"icao": "WP2", "lat": 41.009594444444446, "lon": 28.98084722222222}, {"icao": "LT04H", "lat": 40.92278611111111, "lon": 29.190355555555556}, {"icao": "LTFJ", "lat": 40.8986, "lon": 29.3092}], "distance_nm": 101.0, "leg": 15, "date": "2026-12-07", "own_nm": 101.0, "n_wpts": 12}];
+const COLORS = ["#fb923c", "#f472b6", "#facc15", "#60a5fa", "#34d399", "#a78bfa", "#38bdf8", "#4ade80", "#e879f9", "#fbbf24", "#818cf8", "#f87171", "#2dd4bf", "#fb7185", "#86efac", "#fcd34d", "#c084fc", "#67e8f9", "#bbf7d0", "#fde68a"];
 
 const map = L.map('map',{zoomControl:true,preferCanvas:true});
 
@@ -79,7 +79,6 @@ const tileLayers = {
 };
 tileLayers['Satellite'].addTo(map);
 
-// Place labels overlay
 const labelsPane = map.createPane('labels');
 labelsPane.style.zIndex = 250;
 labelsPane.style.pointerEvents = 'none';
@@ -93,7 +92,6 @@ const casingLayer = L.layerGroup().addTo(map);
 const lineLayer   = L.layerGroup().addTo(map);
 const pillLayer   = L.layerGroup().addTo(map);
 const dotLayer    = L.layerGroup().addTo(map);
-const selLayer    = L.layerGroup().addTo(map);
 
 let selected = -1;
 const lineObjs   = [];
@@ -114,14 +112,12 @@ PLANS.forEach((p,idx)=>{
   const line   = L.polyline(lls,{color:col,weight:3,opacity:1}).addTo(lineLayer);
   casingObjs.push(casing); lineObjs.push(line);
 
-  // Green dep, red arr markers
   const dIcon = L.divIcon({className:'',html:`<div style="width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid #fff;box-shadow:0 0 4px rgba(0,0,0,.6)"></div>`,iconSize:[10,10],iconAnchor:[5,5]});
   const aIcon = L.divIcon({className:'',html:`<div style="width:10px;height:10px;border-radius:50%;background:#ef4444;border:2px solid #fff;box-shadow:0 0 4px rgba(0,0,0,.6)"></div>`,iconSize:[10,10],iconAnchor:[5,5]});
   const dDot = L.marker(lls[0],{icon:dIcon}).addTo(dotLayer);
   const aDot = L.marker(lls[lls.length-1],{icon:aIcon}).addTo(dotLayer);
   dotObjs.push([dDot,aDot]);
 
-  // Pill number marker at midpoint
   const mid = midpoint(p.waypoints);
   const pill = L.marker(mid,{
     icon: L.divIcon({
@@ -132,11 +128,10 @@ PLANS.forEach((p,idx)=>{
   });
   pillObjs.push(pill);
 
-  // Build tooltip label
   const legLabel = p.leg != null ? `Leg ${p.leg} · ` : '';
   const ttLabel  = p.departure && p.destination ? `${legLabel}${p.departure} → ${p.destination}` : (p.departure||p.destination||`Flight ${idx+1}`);
   const ttDist   = p.distance_nm != null ? `${p.distance_nm.toFixed(1)} NM` : '';
-  const ttWpts   = `${p.waypoints.length} waypoints`;
+  const ttWpts   = `${p.n_wpts ?? p.waypoints.length} waypoints`;
   const ttDate   = p.date ? ` · ${p.date}` : '';
   const ttHtml   = `<div style="font-weight:700;margin-bottom:2px">${ttLabel}</div><div style="opacity:.85">${[ttDist,ttWpts].filter(Boolean).join(' · ')}${ttDate}</div>`;
 
@@ -150,11 +145,8 @@ PLANS.forEach((p,idx)=>{
 map.on('zoomend',()=>{
   const z = map.getZoom();
   pillObjs.forEach((pill,i)=>{
-    if(z>=4){
-      if(!pillLayer.hasLayer(pill)) pill.addTo(pillLayer);
-    } else {
-      if(pillLayer.hasLayer(pill)) pillLayer.removeLayer(pill);
-    }
+    if(z>=4){ if(!pillLayer.hasLayer(pill)) pill.addTo(pillLayer); }
+    else     { if(pillLayer.hasLayer(pill)) pillLayer.removeLayer(pill); }
   });
 });
 
@@ -190,7 +182,6 @@ map.on('click',e=>{
   resetStyles();
 });
 
-// Sidebar list
 const listEl = document.getElementById('list');
 function buildList(filter=''){
   listEl.innerHTML='';
@@ -202,11 +193,10 @@ function buildList(filter=''){
     const col = COLORS[idx % COLORS.length];
     const d = document.createElement('div');
     d.className='card';
-    d.innerHTML = '<div class="num">'+p.leg+'</div>'
+    d.innerHTML = '<div class="num">'+(idx+1)+'</div>'
       +'<div class="bar" style="background:'+col+'"></div>'
       +'<div class="card-info"><div class="card-top">'+label+'</div>'
-      +'<div class="card-bot">'+p.departure+' → '+p.destination+(p.date?' · '+p.date:'')+'</div></div>';
-    // allow subclasses to override card HTML via post-processing
+      +'<div class="card-bot">'+sub+'</div></div>';
     d.addEventListener('click',()=>selectFlight(idx));
     listEl.appendChild(d);
   });
@@ -215,7 +205,6 @@ buildList();
 
 document.getElementById('q').addEventListener('input',e=>buildList(e.target.value));
 
-// Stats
 const total = PLANS.reduce((s,p)=>s+p.distance_nm,0);
 document.getElementById('st-flights').textContent = PLANS.length;
 document.getElementById('st-nm').textContent = (total/1).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
@@ -224,12 +213,10 @@ document.getElementById('st-avg').textContent = (total/PLANS.length).toFixed(0);
 // Auto-select latest flight on load
 if(PLANS.length){
   selectFlight(PLANS.length - 1);
-  // Scroll the sidebar card into view
   const cards = document.querySelectorAll('.card');
   if(cards.length) cards[cards.length-1].scrollIntoView({block:'nearest'});
 }
 
-// Mobile toggle
 document.getElementById('toggle').addEventListener('click',()=>{
   document.getElementById('sidebar').classList.toggle('open');
 });
