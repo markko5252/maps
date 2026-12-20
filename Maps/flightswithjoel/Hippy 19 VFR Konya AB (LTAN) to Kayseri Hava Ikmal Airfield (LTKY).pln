@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<SimBase.Document>
+    <FlightPlan.FlightPlan>
+        <DepartureID>LTAN</DepartureID>
+        <DestinationID>LTKY</DestinationID>
+        <Title>LTAN - LTKY</Title>
+        <Descr>Flight from LTAN to LTKY created by Little Navmap 3.0.18</Descr>
+        <FPType>VFR</FPType>
+        <CruisingAlt>9500.000</CruisingAlt>
+        <AppVersion>
+            <AppVersionMajor>12</AppVersionMajor>
+            <AppVersionMinor>1</AppVersionMinor>
+            <AppVersionBuild>282174</AppVersionBuild>
+        </AppVersion>
+        <ATCWaypoint id="WP1">
+            <ATCWaypointType>User</ATCWaypointType>
+            <WorldPosition>N38° 48' 14.46",E33° 19' 57.10",+009500.00</WorldPosition>
+            <ICAO>
+                <ICAOIdent>WP1</ICAOIdent>
+            </ICAO>
+        </ATCWaypoint>
+        <ATCWaypoint id="WP2">
+            <ATCWaypointType>User</ATCWaypointType>
+            <WorldPosition>N39° 10' 41.16",E33° 35' 34.26",+009500.00</WorldPosition>
+            <ICAO>
+                <ICAOIdent>WP2</ICAOIdent>
+            </ICAO>
+        </ATCWaypoint>
+        <ATCWaypoint>
+            <ATCWaypointType>Airport</ATCWaypointType>
+            <WorldPosition>N38° 46' 30.99",E34° 31' 36.01",+009500.00</WorldPosition>
+            <ICAO>
+                <ICAOIdent>LTAZ</ICAOIdent>
+            </ICAO>
+        </ATCWaypoint>
+        <ATCWaypoint id="WP3">
+            <ATCWaypointType>User</ATCWaypointType>
+            <WorldPosition>N38° 39' 21.62",E34° 48' 36.64",+009500.00</WorldPosition>
+            <ICAO>
+                <ICAOIdent>WP3</ICAOIdent>
+            </ICAO>
+        </ATCWaypoint>
+    </FlightPlan.FlightPlan>
+</SimBase.Document>
